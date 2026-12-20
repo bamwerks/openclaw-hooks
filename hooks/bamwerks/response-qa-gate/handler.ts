@@ -8,11 +8,9 @@
  * Fails open: any error or timeout allows the original response through.
  */
 
-import fs from "fs";
-
 const QA_TIMEOUT_MS = 45_000;
 const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
-const ANTHROPIC_MODEL = "claude-haiku-4-5-20251001";
+const ANTHROPIC_MODEL = process.env.RESPONSE_QA_GATE_MODEL?.trim() || "claude-haiku-4-5-20251001";
 
 interface ResponseBeforeDeliverEvent {
   type: "response";
@@ -36,17 +34,23 @@ interface HookResult {
 }
 
 /**
- * Read the Anthropic OAuth token from auth-profiles.json.
- * Returns null if not found or invalid.
+ * Read an Anthropic Console API key from the ANTHROPIC_API_KEY env var.
+ *
+ * Subscription OAuth tokens (Claude Free/Pro/Max logins, prefix sk-ant-oat)
+ * must not be used outside Claude Code and Claude.ai, so they are rejected
+ * here even if someone puts one in the env var.
+ * Returns null if no usable key is set.
  */
-function getAnthropicToken(): string | null {
-  try {
-    const authPath = '/opt/openclaw/.openclaw/agents/main/agent/auth-profiles.json';
-    const store = JSON.parse(fs.readFileSync(authPath, 'utf8'));
-    const token = store?.profiles?.['anthropic:default']?.token;
-    if (token && token.startsWith('sk-ant-')) return token;
-  } catch {}
-  return null;
+function getAnthropicApiKey(): string | null {
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!key || !key.startsWith("sk-ant-")) return null;
+  if (key.startsWith("sk-ant-oat")) {
+    console.error(
+      "[response-qa-gate] ANTHROPIC_API_KEY holds a subscription OAuth token; use a Console API key instead",
+    );
+    return null;
+  }
+  return key;
 }
 
 /**
@@ -54,9 +58,9 @@ function getAnthropicToken(): string | null {
  * Returns the raw text content of the first content block.
  */
 async function callAnthropicHaiku(prompt: string): Promise<string> {
-  const token = getAnthropicToken();
-  if (!token) {
-    throw new Error("No Anthropic token available");
+  const apiKey = getAnthropicApiKey();
+  if (!apiKey) {
+    throw new Error("No Anthropic API key available");
   }
 
   const controller = new AbortController();
@@ -67,7 +71,7 @@ async function callAnthropicHaiku(prompt: string): Promise<string> {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": token,
+        "x-api-key": apiKey,
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
@@ -116,10 +120,9 @@ const handler = async (event: unknown): Promise<HookResult | void> => {
     return;
   }
 
-  // Check token availability before proceeding
-  const token = getAnthropicToken();
-  if (!token) {
-    console.error("[response-qa-gate] No Anthropic token found — failing open");
+  // Check API key availability before proceeding
+  if (!getAnthropicApiKey()) {
+    console.error("[response-qa-gate] ANTHROPIC_API_KEY not set — failing open");
     return;
   }
 
