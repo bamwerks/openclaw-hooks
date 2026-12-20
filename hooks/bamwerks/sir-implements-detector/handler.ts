@@ -1,11 +1,11 @@
 /**
- * sir-implements-detector — Bamwerks OpenClaw Hook
+ * sir-implements-detector — BamWerks OpenClaw Hook
  *
  * Enforces the FORGE rule: "Orchestrator coordinates, never implements."
  * Detects when the main session agent directly writes code, edits files,
  * or runs implementation scripts instead of dispatching to a builder.
  *
- * Built by Bamwerks (Ada, Architecture Lead). MIT License.
+ * Built by BamWerks (Ada, Architecture Lead). MIT License.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

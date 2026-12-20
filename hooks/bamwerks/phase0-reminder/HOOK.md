@@ -13,7 +13,7 @@ metadata:
 
 # Phase 0 Reminder Hook
 
-Enforces **Phase 0** discipline for Sir (Bamwerks main orchestrator):
+Enforces **Phase 0** discipline for Sir (BamWerks main orchestrator):
 
 > Before ANY action: (1) classify the request, (2) verify understanding, (3) check actual state.
 
@@ -39,7 +39,7 @@ Main session only: `agent:main:*` (excluding `agent:main:subagent:*`).
 
 If `context.bodyForAgent` is read-only in this hook context, the hook appends to `event.messages` as a visible pre-response notification. Same signal, slightly different delivery.
 
-## Part of Bamwerks FORGE Enforcement Stack
+## Part of BamWerks FORGE Enforcement Stack
 
 | Layer | Hook | Covers |
 |---|---|---|

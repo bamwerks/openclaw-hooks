@@ -1,10 +1,10 @@
 /**
- * session-cost-alert — Bamwerks OpenClaw Hook
+ * session-cost-alert — BamWerks OpenClaw Hook
  *
  * Tracks cumulative token usage per session and alerts the user when they
  * approach their configured budget ceiling.
  *
- * Built by Bamwerks. MIT License.
+ * Built by BamWerks. MIT License.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

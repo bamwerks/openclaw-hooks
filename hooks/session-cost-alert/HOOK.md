@@ -53,4 +53,4 @@ The file is ephemeral — lives in `/tmp`, cleared on reboot.
 
 ## Open Source
 
-Part of the [Bamwerks OpenClaw Hooks](https://github.com/bamwerks/openclaw-hooks) collection.
+Part of the [BamWerks OpenClaw Hooks](https://github.com/bamwerks/openclaw-hooks) collection.

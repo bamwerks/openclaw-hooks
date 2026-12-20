@@ -1,10 +1,10 @@
 /**
- * subagent-ping — Bamwerks OpenClaw Hook
+ * subagent-ping — BamWerks OpenClaw Hook
  *
  * Detects subagent completion events delivered as inbound messages
  * and nudges the main session agent to process the result.
  *
- * Built by Bamwerks. MIT License.
+ * Built by BamWerks. MIT License.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

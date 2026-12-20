@@ -1,11 +1,11 @@
-# Bamwerks OpenClaw Hooks
+# BamWerks OpenClaw Hooks
 
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![OpenClaw Compatible](https://img.shields.io/badge/OpenClaw-compatible-blue.svg)](https://github.com/openclaw/openclaw)
 
-Open source automation hooks for the [OpenClaw](https://github.com/openclaw/openclaw) agent platform, built by [Bamwerks](https://bamwerks.info).
+Open source automation hooks for the [OpenClaw](https://github.com/openclaw/openclaw) agent platform, built by [BamWerks](https://bamwerks.info).
 
-> "Build in public. Govern seriously." — Bamwerks
+> "Build in public. Govern seriously." — BamWerks
 
 ## Hooks
 
@@ -49,9 +49,9 @@ Silently logs [FORGE workflow](https://bamwerks.info/docs/forge-methodology) pha
 
 ---
 
-## Bamwerks-Specific Hooks
+## BamWerks-Specific Hooks
 
-The following hooks are tailored to Bamwerks' internal FORGE enforcement workflow. They are included here for reference and inspiration — you'll likely want to adapt them to your own team's conventions.
+The following hooks are tailored to BamWerks' internal FORGE enforcement workflow. They are included here for reference and inspiration — you'll likely want to adapt them to your own team's conventions.
 
 Located in `hooks/bamwerks/`.
 
@@ -61,7 +61,7 @@ Detects when the primary orchestrator agent directly implements code or performs
 
 **Events:** `message:sent`  
 **Config:** None required  
-**Note:** Bamwerks-specific — references the orchestrator role and FORGE orchestration rules.
+**Note:** BamWerks-specific — references the orchestrator role and FORGE orchestration rules.
 
 ---
 
@@ -71,7 +71,7 @@ Injects a Phase 0 discipline reminder before every non-trivial message the orche
 
 **Events:** `message:received`  
 **Config:** None required  
-**Note:** Bamwerks-specific — tuned to the orchestrator's FORGE Phase 0 checklist.
+**Note:** BamWerks-specific — tuned to the orchestrator's FORGE Phase 0 checklist.
 
 ---
 
@@ -109,7 +109,7 @@ openclaw hooks enable <hook-name>
 
 ## Philosophy
 
-Bamwerks operates on the principle that governance-first AI infrastructure should be accessible to everyone. We build for our own needs, then open-source what works.
+BamWerks operates on the principle that governance-first AI infrastructure should be accessible to everyone. We build for our own needs, then open-source what works.
 
 Built with [FORGE methodology](https://bamwerks.info/docs/forge-methodology).
 

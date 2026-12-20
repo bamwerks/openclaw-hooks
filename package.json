@@ -1,7 +1,7 @@
 {
   "name": "@bamwerks/openclaw-hooks",
   "version": "0.3.0",
-  "description": "OpenClaw hooks built by Bamwerks — open source automation for the OpenClaw agent platform",
+  "description": "OpenClaw hooks built by BamWerks — open source automation for the OpenClaw agent platform",
   "license": "MIT",
   "repository": {
     "type": "git",
