@@ -23,6 +23,12 @@ Registers a `response_before_deliver` blocking hook that spawns a lightweight QA
 
 Only fires when the `response_before_deliver` hook event is available (requires OpenClaw with blocking hooks support). Fails open — if the QA agent errors or times out, the original response is delivered unchanged.
 
+## Requirements
+
+- `ANTHROPIC_API_KEY` set in the gateway environment to an Anthropic Console API key. The QA call is billed to that key.
+- Do not use a Claude Free, Pro or Max login token here. Anthropic does not allow subscription OAuth tokens outside Claude Code and Claude.ai, so the hook rejects tokens that start with `sk-ant-oat` and fails open.
+- Optional: `RESPONSE_QA_GATE_MODEL` overrides the QA model (default `claude-haiku-4-5-20251001`).
+
 ## Configuration
 
 Enable in agent config:

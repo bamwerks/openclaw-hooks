@@ -1,23 +1,23 @@
-import fs from "fs";
-
 const QA_TIMEOUT_MS = 45e3;
 const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
-const ANTHROPIC_MODEL = "claude-haiku-4-5-20251001";
+const ANTHROPIC_MODEL = process.env.RESPONSE_QA_GATE_MODEL?.trim() || "claude-haiku-4-5-20251001";
 
-function getAnthropicToken() {
-  try {
-    const authPath = '/opt/openclaw/.openclaw/agents/main/agent/auth-profiles.json';
-    const store = JSON.parse(fs.readFileSync(authPath, 'utf8'));
-    const token = store?.profiles?.['anthropic:default']?.token;
-    if (token && token.startsWith('sk-ant-')) return token;
-  } catch {}
-  return null;
+function getAnthropicApiKey() {
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!key || !key.startsWith("sk-ant-")) return null;
+  if (key.startsWith("sk-ant-oat")) {
+    console.error(
+      "[response-qa-gate] ANTHROPIC_API_KEY holds a subscription OAuth token; use a Console API key instead"
+    );
+    return null;
+  }
+  return key;
 }
 
 async function callAnthropicHaiku(prompt) {
-  const token = getAnthropicToken();
-  if (!token) {
-    throw new Error("No Anthropic token available");
+  const apiKey = getAnthropicApiKey();
+  if (!apiKey) {
+    throw new Error("No Anthropic API key available");
   }
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), QA_TIMEOUT_MS);
@@ -26,7 +26,7 @@ async function callAnthropicHaiku(prompt) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key": token,
+        "x-api-key": apiKey,
         "anthropic-version": "2023-06-01"
       },
       body: JSON.stringify({
@@ -60,9 +60,8 @@ const handler = async (event) => {
     return;
   }
 
-  const token = getAnthropicToken();
-  if (!token) {
-    console.error("[response-qa-gate] No Anthropic token found \u2014 failing open");
+  if (!getAnthropicApiKey()) {
+    console.error("[response-qa-gate] ANTHROPIC_API_KEY not set \u2014 failing open");
     return;
   }
 
