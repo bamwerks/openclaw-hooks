@@ -1,10 +1,10 @@
 /**
- * phase0-reminder — Bamwerks OpenClaw Hook
+ * phase0-reminder — BamWerks OpenClaw Hook
  *
  * Injects a Phase 0 discipline checklist before Sir sees each inbound message.
  * Enforces: classify → verify understanding → check actual state → then act.
  *
- * Built by Bamwerks (Ada, Architecture Lead). MIT License.
+ * Built by BamWerks (Ada, Architecture Lead). MIT License.
  */
 
 // ── Configuration ─────────────────────────────────────────────────────────────

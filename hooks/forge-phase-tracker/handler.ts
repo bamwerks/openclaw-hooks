@@ -1,10 +1,10 @@
 /**
- * forge-phase-tracker — Bamwerks OpenClaw Hook
+ * forge-phase-tracker — BamWerks OpenClaw Hook
  *
  * Silently logs FORGE workflow phase transitions to a persistent audit trail.
  * No user-facing messages — pure audit log only.
  *
- * Built by Bamwerks. MIT License.
+ * Built by BamWerks. MIT License.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

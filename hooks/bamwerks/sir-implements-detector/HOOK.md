@@ -55,4 +55,4 @@ No configuration required. Auto-detects main session vs. subagents by session ke
 
 ## Open Source
 
-Part of the [Bamwerks OpenClaw Hooks](https://github.com/bamwerks/openclaw-hooks) collection.
+Part of the [BamWerks OpenClaw Hooks](https://github.com/bamwerks/openclaw-hooks) collection.

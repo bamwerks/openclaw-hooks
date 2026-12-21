@@ -47,4 +47,4 @@ No configuration required. The workspace path is resolved from the `OPENCLAW_WOR
 
 ## Open Source
 
-Part of the [Bamwerks OpenClaw Hooks](https://github.com/bamwerks/openclaw-hooks) collection.
+Part of the [BamWerks OpenClaw Hooks](https://github.com/bamwerks/openclaw-hooks) collection.
