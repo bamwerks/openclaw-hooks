@@ -4,7 +4,7 @@
  * Silently logs FORGE workflow phase transitions to a persistent audit trail.
  * No user-facing messages — pure audit log only.
  *
- * Built by BamWerks. MIT License.
+ * Built by BamWerks. Licensed under Apache-2.0.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

@@ -1,6 +1,6 @@
 # BamWerks OpenClaw Hooks
 
-[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![OpenClaw Compatible](https://img.shields.io/badge/OpenClaw-compatible-blue.svg)](https://github.com/openclaw/openclaw)
 
 Open source automation hooks for the [OpenClaw](https://github.com/openclaw/openclaw) agent platform, built by [BamWerks](https://bamwerks.info).
@@ -119,4 +119,6 @@ Built with [FORGE methodology](https://bamwerks.info/docs/forge-methodology).
 
 ## License
 
-MIT
+Copyright (c) 2026 Brandt Meyers.
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).

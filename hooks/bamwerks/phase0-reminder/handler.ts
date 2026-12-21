@@ -4,7 +4,7 @@
  * Injects a Phase 0 discipline checklist before Sir sees each inbound message.
  * Enforces: classify → verify understanding → check actual state → then act.
  *
- * Built by BamWerks (Ada, Architecture Lead). MIT License.
+ * Built by BamWerks (Ada, Architecture Lead). Licensed under Apache-2.0.
  */
 
 // ── Configuration ─────────────────────────────────────────────────────────────
