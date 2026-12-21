@@ -8,6 +8,15 @@
     "url": "https://github.com/bamwerks/openclaw-hooks"
   },
   "openclaw": {
-    "hooks": ["./hooks/subagent-ping"]
+    "hooks": [
+      "./hooks/subagent-ping"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
   }
 }
