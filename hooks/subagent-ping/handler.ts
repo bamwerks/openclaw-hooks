@@ -4,7 +4,7 @@
  * Detects subagent completion events delivered as inbound messages
  * and nudges the main session agent to process the result.
  *
- * Built by BamWerks. MIT License.
+ * Built by BamWerks. Licensed under Apache-2.0.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

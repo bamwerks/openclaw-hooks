@@ -5,7 +5,7 @@
  * Detects when the main session agent directly writes code, edits files,
  * or runs implementation scripts instead of dispatching to a builder.
  *
- * Built by BamWerks (Ada, Architecture Lead). MIT License.
+ * Built by BamWerks (Ada, Architecture Lead). Licensed under Apache-2.0.
  * https://github.com/bamwerks/openclaw-hooks
  */
 

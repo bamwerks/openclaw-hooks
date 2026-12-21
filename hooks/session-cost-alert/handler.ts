@@ -4,7 +4,7 @@
  * Tracks cumulative token usage per session and alerts the user when they
  * approach their configured budget ceiling.
  *
- * Built by BamWerks. MIT License.
+ * Built by BamWerks. Licensed under Apache-2.0.
  * https://github.com/bamwerks/openclaw-hooks
  */
 
